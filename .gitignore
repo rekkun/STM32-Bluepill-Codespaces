@@ -1,0 +1,18 @@
+# Bỏ qua các thư mục build rác
+build/
+build_*/
+
+# Bỏ qua thư viện Zephyr (Codespaces sẽ tự tải lại bằng west update)
+deps/
+modules/
+zephyr/
+bootloader/
+tools/
+
+# Bỏ qua cấu hình west cục bộ
+.west/
+
+# Bỏ qua file môi trường Python ảo (nếu có)
+.venv/
+venv/
+__pycache__/

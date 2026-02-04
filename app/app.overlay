@@ -1,0 +1,31 @@
+/* app.overlay */
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/ {
+    aliases {
+        /* Đặt tên ngắn gọn để gọi trong code C */
+        dht-sensor = &dht22;
+        pwm-out = &pwm1;
+    };
+
+    /* Cấu hình cảm biến DHT22 tại chân PA1 */
+    dht22: dht22 {
+        compatible = "aosong,dht";
+        status = "okay";
+        /* PA1: Data pin */
+        dio-gpios = <&gpioa 1 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+    };
+};
+
+/* Cấu hình lại Timer 1 (Đã được bật sẵn ở dòng 103 file gốc) */
+&timers1 {
+    /* Chỉ cần đặt bộ chia tần số (Prescaler) */
+    st,prescaler = <10000>;
+    /* Không cần khai báo pinctrl nữa vì file gốc đã làm rồi! */
+};
+
+/* I2C1 đã được bật sẵn ở dòng 76 file gốc với PB6/PB7 */
+/* Nếu muốn thay đổi tốc độ thì thêm vào đây, không thì để mặc định */
+&i2c1 {
+    status = "okay";
+};

@@ -1,0 +1,26 @@
+{
+    "zephyr-workbench.westWorkspace": "/home/rek/zephyrproject",
+    "zephyr-workbench.board": "bluepillplus_ch32v203",
+    "zephyr-workbench.toolchain": "zephyr_sdk",
+    "zephyr-workbench.sdk": "/home/rek/zephyr-sdk-0.17.4",
+    "zephyr-workbench.build.pristine": "always",
+    "zephyr-workbench.build.configurations": [
+        {
+            "name": "primary",
+            "board": "bluepillplus_ch32v203",
+            "active": "true"
+        }
+    ],
+    "cmake.configureOnOpen": false,
+    "cmake.enableAutomaticKitScan": false,
+    "C_Cpp.default.compilerPath": "/home/rek/zephyr-sdk-0.17.4/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gcc",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/primary/compile_commands.json",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--background-index",
+        "--compile-commands-dir=${workspaceFolder}/build/primary", 
+        "--query-driver=/home/rek/zephyr-sdk-0.17.4/**/*gcc"
+    ],
+    "cmake.ignoreCMakeListsMissing": true,
+    "cmake.sourceDirectory": "${workspaceFolder}/nonexistent",
+}

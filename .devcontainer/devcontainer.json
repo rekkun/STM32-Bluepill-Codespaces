@@ -1,0 +1,19 @@
+{
+  "name": "Zephyr STM32 Bluepill",
+  "image": "ghcr.io/zephyrproject-rtos/zephyr-build:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "marus25.cortex-debug",
+        "trond-snekvik.gnu-mapfiles",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "Ac6.zephyr-workbench",
+        "mylonics.zephyr-ide"
+      ]
+    }
+  },
+  "postCreateCommand": "west init -l app && west update && west zephyr-export",
+  "remoteUser": "user"
+}
